@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuron_core_mock"
+version = "2.14.0"
+description = "A mock SDK for AWS Neuron (Trainium/Inferentia) workflow demonstration."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy"
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+    "sphinx-copybutton",
+    "sphinx-gallery",
+    "nbsphinx",
+    "ipykernel",
+    "matplotlib"
+]
