@@ -1,0 +1,43 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "\n# Profiling Inference Latency on Inferentia\n\nVisualizing token-per-second generation latency is critical for optimizing\nGenerative AI workloads. This script simulates a benchmark run.\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "collapsed": false
+      },
+      "outputs": [],
+      "source": [
+        "from neuron_core import NeuronRuntime\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nruntime = NeuronRuntime()\n\n# 1. Run Benchmark\n# Simulating a batch size of 4 with sequence length 128\nprint(\"Running warm-up...\")\nruntime.benchmark_inference((4, 128), iterations=10)\n\nprint(\"Running benchmark...\")\nlatencies = runtime.benchmark_inference((4, 128), iterations=200)\n\n# 2. Calculate Metrics\np99 = np.percentile(latencies, 99)\navg = np.mean(latencies)\n\nprint(f\"Average Latency: {avg:.2f} ms\")\nprint(f\"P99 Latency:     {p99:.2f} ms\")\n\n# 3. Visualization\nplt.figure(figsize=(10, 6))\n# AWS Orange color hex\nplt.hist(latencies, bins=30, color='#FF9900', alpha=0.7, edgecolor='black')\nplt.axvline(avg, color='k', linestyle='dashed', linewidth=1, label=f'Avg: {avg:.2f}ms')\nplt.title(\"Inference Latency Distribution (Inf2)\")\nplt.xlabel(\"Latency (ms)\")\nplt.ylabel(\"Frequency\")\nplt.legend()\n# Note: Sphinx-Gallery handles plt.show() automatically"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "codemirror_mode": {
+        "name": "ipython",
+        "version": 3
+      },
+      "file_extension": ".py",
+      "mimetype": "text/x-python",
+      "name": "python",
+      "nbconvert_exporter": "python",
+      "pygments_lexer": "ipython3",
+      "version": "3.11.14"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
